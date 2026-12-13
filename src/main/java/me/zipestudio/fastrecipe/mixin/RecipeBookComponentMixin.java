@@ -12,7 +12,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.*;
 
 
 import java.util.*;
@@ -20,19 +20,42 @@ import java.util.*;
 @Mixin(RecipeBookComponent.class)
 public class RecipeBookComponentMixin {
 
-    @Shadow
+    //? if >=26.4 {
+    @Unique
+    private boolean fastRecipe$controlDown;
+
+    @Inject(at = @At("HEAD"), method = "mouseClicked")
+    private void captureControlDown(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        fastRecipe$controlDown = event.hasControlDown();
+    }
+
+    @Inject(at = @At("RETURN"), method = "mouseClicked")
+    private void resetControlDown(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+        fastRecipe$controlDown = false;
+    }
+    //?} else {
+    /*@Shadow
     @Final
     private RecipeBookPage recipeBookPage;
+    *///?}
 
-    //? if >=1.21.9 {
-    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;isOffsetNextToMainGUI()Z"), method = "mouseClicked")
+    //? if >=26.4 {
+    @Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;isOffsetNextToMainGUI()Z"), method = "tryPlaceRecipe")
+    private void init(RecipeCollection recipeCollection, net.minecraft.world.item.crafting.display.RecipeDisplayId recipe, boolean useMaxItems, CallbackInfo ci) {
+    //?} elif >=1.21.9 {
+    /*@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;isOffsetNextToMainGUI()Z"), method = "mouseClicked")
     private void init(net.minecraft.client.input.MouseButtonEvent mouseButtonEvent, boolean bl, CallbackInfoReturnable<Boolean> cir) {
-    //?} else {
+    *///?} else {
     /*@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;isOffsetNextToMainGUI()Z"), method = "mouseClicked")
     private void init(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
         *///?}
 
-        RecipeCollection lastClickedResults = this.recipeBookPage.getLastClickedRecipeCollection();
+        RecipeCollection lastClickedResults =
+        //? if >=26.4 {
+        recipeCollection;
+        //?} else {
+        /*this.recipeBookPage.getLastClickedRecipeCollection();
+        *///?}
 
         //? if >=1.21.2 {
         net.minecraft.world.item.crafting.display.RecipeDisplayId
@@ -41,7 +64,12 @@ public class RecipeBookComponentMixin {
                 *///?} else {
                 /*net.minecraft.world.item.crafting.Recipe<?>
                  *///?}
-                lastClickedRecipe = this.recipeBookPage.getLastClickedRecipe();
+                lastClickedRecipe =
+                //? if >=26.4 {
+                recipe;
+                //?} else {
+                /*this.recipeBookPage.getLastClickedRecipe();
+                *///?}
 
         if (lastClickedResults == null) {
             return;
@@ -63,7 +91,7 @@ public class RecipeBookComponentMixin {
         //?} elif >=1.20.2 {
         /*List<Item> result = List.of(lastClickedRecipe.value().getResultItem(lastClickedResults.registryAccess()).getItem());
         *///?} else {
-        /*List<Item> result = List.of(lastClickedRecipe.getResultItem(/^? >=1.19.4 {^/ lastClickedResults.registryAccess() /^?}^/).getItem());
+        /*List<Item> result = List.of(lastClickedRecipe.getResultItem(lastClickedResults.registryAccess()).getItem());
          *///?}
 
         if (result.isEmpty()) {
@@ -71,9 +99,11 @@ public class RecipeBookComponentMixin {
         }
 
         boolean controlDown =
-        //? if >=1.21.9 {
-        mouseButtonEvent.hasControlDown();
-        //?} else {
+        //? if >=26.4 {
+        fastRecipe$controlDown;
+        //?} elif >=1.21.9 {
+        /*mouseButtonEvent.hasControlDown();
+        *///?} else {
         /*Screen.hasControlDown();
         *///?}
 

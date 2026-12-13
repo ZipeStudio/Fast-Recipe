@@ -1,4 +1,4 @@
-v1.0.3:
+v1.0.4:
 ### Changes
-- Ported to 26.1-26.3
+- Ported to 26.4
 - Dropped support for some versions

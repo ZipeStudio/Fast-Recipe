@@ -41,14 +41,6 @@
 ### Showcase
 <img src="https://github.com/ZipeStudio/fast-recipe/blob/master/assets/showcase.gif?raw=true" width="100%" alt="showcase">
 
-!["Compatibility" Title](https://github.com/ZipeStudio/Vault/blob/main/design/mods/main/ZScompatible.png?raw=true)
-
-- **Fabric**: 1.17-26.3
-- **NeoForge**: 1.21.1-26.3
-- **Forge**: 1.20.1
-
-The mod is client-side only and works on any server. Fabric API is required on Fabric.
-
 !["Support" Title](https://github.com/ZipeStudio/Vault/blob/main/design/mods/main/ZSsupport.png?raw=true)
 
 ### Want to support mod and authors? Just tell everyone about this mod!

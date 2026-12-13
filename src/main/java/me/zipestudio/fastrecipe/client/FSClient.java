@@ -67,10 +67,10 @@ public class FSClient {
 
     public static boolean canStartWaiting(List<Item> waitingResult) {
         //? if >=26.2 {
-        /*Screen currentScreen = Minecraft.getInstance().gui.screen();
-        *///?} else {
-        Screen currentScreen = Minecraft.getInstance().screen;
-        //?}
+        Screen currentScreen = Minecraft.getInstance().gui.screen();
+        //?} else {
+        /*Screen currentScreen = Minecraft.getInstance().screen;
+        *///?}
         if (!(currentScreen instanceof InventoryScreen || currentScreen instanceof CraftingScreen)) {
             return false;
         }
